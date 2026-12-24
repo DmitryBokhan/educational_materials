@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 730" width="1120" height="730" role="img" aria-label="Инкапсуляция и декапсуляция данных в модели OSI">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .side { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .sublabel { font: 13px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .lbl { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { stroke: #94a3b8; stroke-width: 1.2; rx: 9; }
+      .txt { font: 13px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .small { font: 12px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .down { stroke: #2563eb; stroke-width: 2.5; fill: none; marker-end: url(#arrowBlue); }
+      .up { stroke: #059669; stroke-width: 2.5; fill: none; marker-end: url(#arrowGreen); }
+      .wire { stroke: #7c3aed; stroke-width: 2.5; fill: none; marker-end: url(#arrowViolet); }
+      .b7 { fill: #dbeafe; } .b6 { fill: #e0e7ff; } .b5 { fill: #ede9fe; }
+      .b4 { fill: #f3e8ff; } .b3 { fill: #fae8ff; } .b2 { fill: #ffe4e6; } .b1 { fill: #ffedd5; }
+    </style>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="730" rx="16"/>
+  <text class="title" x="30" y="38">Инкапсуляция и декапсуляция: путь данных через уровни OSI</text>
+  <text class="subtitle" x="30" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Каждый уровень добавляет свой заголовок (а канальный — ещё и контрольную сумму FCS), при получении заголовки последовательно снимаются</text>
+
+  <text class="side" x="80" y="96">Отправитель</text>
+  <text class="sublabel" x="80" y="114">сверху вниз: инкапсуляция</text>
+  <text class="side" x="1040" y="96" text-anchor="end">Получатель</text>
+  <text class="sublabel" x="1040" y="114" text-anchor="end">снизу вверх: декапсуляция</text>
+
+  <!-- Стрелки направления -->
+  <path class="down" d="M 544 135 L 544 650"/>
+  <path class="up" d="M 586 650 L 586 135"/>
+
+  <!-- Левая сторона: отправитель -->
+  <g>
+    <text class="lbl" x="52" y="149">L7</text>
+    <rect class="box b7" x="80" y="124" width="170" height="46"/>
+    <text class="txt" x="165" y="152" text-anchor="middle">Данные приложения</text>
+
+    <text class="lbl" x="52" y="234">L6</text>
+    <rect class="box b6" x="80" y="209" width="230" height="46"/>
+    <text class="txt" x="195" y="237" text-anchor="middle">Заголовок 6 | Данные</text>
+
+    <text class="lbl" x="52" y="319">L5</text>
+    <rect class="box b5" x="80" y="294" width="270" height="46"/>
+    <text class="txt" x="215" y="322" text-anchor="middle">Заголовок 5 | Данные</text>
+
+    <text class="lbl" x="52" y="404">L4</text>
+    <rect class="box b4" x="80" y="379" width="320" height="46"/>
+    <text class="txt" x="240" y="407" text-anchor="middle">TCP-заголовок | Данные</text>
+    <text class="small" x="410" y="425" text-anchor="end">сегмент</text>
+
+    <text class="lbl" x="52" y="489">L3</text>
+    <rect class="box b3" x="80" y="464" width="370" height="46"/>
+    <text class="txt" x="265" y="492" text-anchor="middle">IP-заголовок | Сегмент</text>
+    <text class="small" x="460" y="510" text-anchor="end">пакет</text>
+
+    <text class="lbl" x="52" y="574">L2</text>
+    <rect class="box b2" x="80" y="549" width="420" height="46"/>
+    <text class="txt" x="290" y="577" text-anchor="middle">Ethernet-заголовок | Пакет | FCS</text>
+    <text class="small" x="510" y="595" text-anchor="end">кадр</text>
+
+    <text class="lbl" x="52" y="659">L1</text>
+    <rect class="box b1" x="80" y="634" width="420" height="46"/>
+    <text class="txt" x="290" y="662" text-anchor="middle">0101010110100101... — биты</text>
+  </g>
+
+  <!-- Правая сторона: получатель -->
+  <g>
+    <text class="lbl" x="1068" y="149" text-anchor="end">L7</text>
+    <rect class="box b7" x="870" y="124" width="170" height="46"/>
+    <text class="txt" x="955" y="152" text-anchor="middle">Данные приложения</text>
+
+    <text class="lbl" x="1068" y="234" text-anchor="end">L6</text>
+    <rect class="box b6" x="810" y="209" width="230" height="46"/>
+    <text class="txt" x="925" y="237" text-anchor="middle">Заголовок 6 | Данные</text>
+
+    <text class="lbl" x="1068" y="319" text-anchor="end">L5</text>
+    <rect class="box b5" x="770" y="294" width="270" height="46"/>
+    <text class="txt" x="905" y="322" text-anchor="middle">Заголовок 5 | Данные</text>
+
+    <text class="lbl" x="1068" y="404" text-anchor="end">L4</text>
+    <rect class="box b4" x="720" y="379" width="320" height="46"/>
+    <text class="txt" x="880" y="407" text-anchor="middle">TCP-заголовок | Данные</text>
+
+    <text class="lbl" x="1068" y="489" text-anchor="end">L3</text>
+    <rect class="box b3" x="670" y="464" width="370" height="46"/>
+    <text class="txt" x="855" y="492" text-anchor="middle">IP-заголовок | Сегмент</text>
+
+    <text class="lbl" x="1068" y="574" text-anchor="end">L2</text>
+    <rect class="box b2" x="620" y="549" width="420" height="46"/>
+    <text class="txt" x="830" y="577" text-anchor="middle">Ethernet-заголовок | Пакет | FCS</text>
+
+    <text class="lbl" x="1068" y="659" text-anchor="end">L1</text>
+    <rect class="box b1" x="620" y="634" width="420" height="46"/>
+    <text class="txt" x="830" y="662" text-anchor="middle">0101010110100101... — биты</text>
+  </g>
+
+  <!-- Физическая среда -->
+  <path class="wire" d="M 290 680 L 290 704 L 830 704 L 830 680"/>
+  <text class="small" x="560" y="723" text-anchor="middle">физическая среда: электрические, оптические или радиосигналы</text>
+</svg>

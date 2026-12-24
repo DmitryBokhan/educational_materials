@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="Сквозной путь данных: клиент, коммутатор, маршрутизатор, сервер и обрабатываемые уровни OSI">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .dev { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; rx: 12; }
+      .devtitle { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .devsub { font: 12px 'Segoe UI', Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .link { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .linklbl { font: 11px 'Segoe UI', Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .cell { stroke: #cbd5e1; stroke-width: 1; rx: 5; }
+      .on { fill: #dbeafe; }
+      .on2 { fill: #ffe4e6; }
+      .on3 { fill: #fae8ff; }
+      .off { fill: #f1f5f9; }
+      .ct { font: 11px 'Segoe UI', Arial, sans-serif; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+      .coff { font: 11px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; text-anchor: middle; dominant-baseline: middle; }
+      .note { font: 12px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+      .legend { font: 12px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="640" rx="16"/>
+  <text class="title" x="30" y="38">Сквозной путь данных и уровни OSI, которые обрабатывает каждое устройство</text>
+  <text class="subtitle" x="30" y="62">Коммутатор обычно работает с кадрами (L1-L2), маршрутизатор — с пакетами (L1-L3), конечные узлы — со всеми семью уровнями</text>
+
+  <!-- Устройства -->
+  <g>
+    <rect class="dev" x="45" y="100" width="150" height="64"/>
+    <text class="devtitle" x="120" y="127">Клиент</text>
+    <text class="devsub" x="120" y="147">браузер, сокеты</text>
+
+    <rect class="dev" x="270" y="100" width="150" height="64"/>
+    <text class="devtitle" x="345" y="127">Коммутатор</text>
+    <text class="devsub" x="345" y="147">L2, MAC-адреса</text>
+
+    <rect class="dev" x="495" y="100" width="150" height="64"/>
+    <text class="devtitle" x="570" y="127">Маршрутизатор</text>
+    <text class="devsub" x="570" y="147">L3, IP-адреса</text>
+
+    <rect class="dev" x="720" y="100" width="150" height="64"/>
+    <text class="devtitle" x="795" y="127">Коммутатор</text>
+    <text class="devsub" x="795" y="147">L2, MAC-адреса</text>
+
+    <rect class="dev" x="945" y="100" width="150" height="64"/>
+    <text class="devtitle" x="1020" y="127">Сервер</text>
+    <text class="devsub" x="1020" y="147">веб-сервер, сокеты</text>
+  </g>
+
+  <!-- Связи -->
+  <path class="link" d="M 195 132 L 266 132"/>
+  <path class="link" d="M 420 132 L 491 132"/>
+  <path class="link" d="M 645 132 L 716 132"/>
+  <path class="link" d="M 870 132 L 941 132"/>
+  <text class="linklbl" x="230" y="123">кадр</text>
+  <text class="linklbl" x="455" y="123">кадр</text>
+  <text class="linklbl" x="680" y="123">кадр</text>
+  <text class="linklbl" x="905" y="123">кадр</text>
+
+  <!-- Стек уровней клиента -->
+  <g>
+    <rect class="cell on" x="55" y="190" width="130" height="22"/>
+    <text class="ct" x="120" y="201">L7 Прикладной</text>
+    <rect class="cell on" x="55" y="214" width="130" height="22"/>
+    <text class="ct" x="120" y="225">L6 Представления</text>
+    <rect class="cell on" x="55" y="238" width="130" height="22"/>
+    <text class="ct" x="120" y="249">L5 Сеансовый</text>
+    <rect class="cell on" x="55" y="262" width="130" height="22"/>
+    <text class="ct" x="120" y="273">L4 Транспортный</text>
+    <rect class="cell on" x="55" y="286" width="130" height="22"/>
+    <text class="ct" x="120" y="297">L3 Сетевой</text>
+    <rect class="cell on" x="55" y="310" width="130" height="22"/>
+    <text class="ct" x="120" y="321">L2 Канальный</text>
+    <rect class="cell on" x="55" y="334" width="130" height="22"/>
+    <text class="ct" x="120" y="345">L1 Физический</text>
+  </g>
+
+  <!-- Стек уровней коммутатора 1 -->
+  <g>
+    <rect class="cell off" x="280" y="190" width="130" height="22"/>
+    <text class="coff" x="345" y="201">L7</text>
+    <rect class="cell off" x="280" y="214" width="130" height="22"/>
+    <text class="coff" x="345" y="225">L6</text>
+    <rect class="cell off" x="280" y="238" width="130" height="22"/>
+    <text class="coff" x="345" y="249">L5</text>
+    <rect class="cell off" x="280" y="262" width="130" height="22"/>
+    <text class="coff" x="345" y="273">L4</text>
+    <rect class="cell off" x="280" y="286" width="130" height="22"/>
+    <text class="coff" x="345" y="297">L3</text>
+    <rect class="cell on2" x="280" y="310" width="130" height="22"/>
+    <text class="ct" x="345" y="321">L2 Канальный</text>
+    <rect class="cell on2" x="280" y="334" width="130" height="22"/>
+    <text class="ct" x="345" y="345">L1 Физический</text>
+  </g>
+
+  <!-- Стек уровней маршрутизатора -->
+  <g>
+    <rect class="cell off" x="505" y="190" width="130" height="22"/>
+    <text class="coff" x="570" y="201">L7</text>
+    <rect class="cell off" x="505" y="214" width="130" height="22"/>
+    <text class="coff" x="570" y="225">L6</text>
+    <rect class="cell off" x="505" y="238" width="130" height="22"/>
+    <text class="coff" x="570" y="249">L5</text>
+    <rect class="cell off" x="505" y="262" width="130" height="22"/>
+    <text class="coff" x="570" y="273">L4</text>
+    <rect class="cell on3" x="505" y="286" width="130" height="22"/>
+    <text class="ct" x="570" y="297">L3 Сетевой</text>
+    <rect class="cell on2" x="505" y="310" width="130" height="22"/>
+    <text class="ct" x="570" y="321">L2 Канальный</text>
+    <rect class="cell on2" x="505" y="334" width="130" height="22"/>
+    <text class="ct" x="570" y="345">L1 Физический</text>
+  </g>
+
+  <!-- Стек уровней коммутатора 2 -->
+  <g>
+    <rect class="cell off" x="730" y="190" width="130" height="22"/>
+    <text class="coff" x="795" y="201">L7</text>
+    <rect class="cell off" x="730" y="214" width="130" height="22"/>
+    <text class="coff" x="795" y="225">L6</text>
+    <rect class="cell off" x="730" y="238" width="130" height="22"/>
+    <text class="coff" x="795" y="249">L5</text>
+    <rect class="cell off" x="730" y="262" width="130" height="22"/>
+    <text class="coff" x="795" y="273">L4</text>
+    <rect class="cell off" x="730" y="286" width="130" height="22"/>
+    <text class="coff" x="795" y="297">L3</text>
+    <rect class="cell on2" x="730" y="310" width="130" height="22"/>
+    <text class="ct" x="795" y="321">L2 Канальный</text>
+    <rect class="cell on2" x="730" y="334" width="130" height="22"/>
+    <text class="ct" x="795" y="345">L1 Физический</text>
+  </g>
+
+  <!-- Стек уровней сервера -->
+  <g>
+    <rect class="cell on" x="955" y="190" width="130" height="22"/>
+    <text class="ct" x="1020" y="201">L7 Прикладной</text>
+    <rect class="cell on" x="955" y="214" width="130" height="22"/>
+    <text class="ct" x="1020" y="225">L6 Представления</text>
+    <rect class="cell on" x="955" y="238" width="130" height="22"/>
+    <text class="ct" x="1020" y="249">L5 Сеансовый</text>
+    <rect class="cell on" x="955" y="262" width="130" height="22"/>
+    <text class="ct" x="1020" y="273">L4 Транспортный</text>
+    <rect class="cell on" x="955" y="286" width="130" height="22"/>
+    <text class="ct" x="1020" y="297">L3 Сетевой</text>
+    <rect class="cell on" x="955" y="310" width="130" height="22"/>
+    <text class="ct" x="1020" y="321">L2 Канальный</text>
+    <rect class="cell on" x="955" y="334" width="130" height="22"/>
+    <text class="ct" x="1020" y="345">L1 Физический</text>
+  </g>
+
+  <!-- Легенда -->
+  <rect class="cell on" x="55" y="410" width="22" height="22"/>
+  <text class="legend" x="86" y="426">конечный узел: все уровни</text>
+  <rect class="cell on2" x="330" y="410" width="22" height="22"/>
+  <text class="legend" x="361" y="426">коммутатор: L1-L2</text>
+  <rect class="cell on3" x="580" y="410" width="22" height="22"/>
+  <text class="legend" x="611" y="426">маршрутизатор: L1-L3</text>
+  <rect class="cell off" x="845" y="410" width="22" height="22"/>
+  <text class="legend" x="876" y="426">уровень не обрабатывается</text>
+
+  <text class="note" x="30" y="490">На каждом участке пути данные передаются в виде кадров и битов, но содержимое этих кадров меняется:</text>
+  <text class="note" x="30" y="512">маршрутизатор снимает входящий кадр, извлекает из него IP-пакет, выбирает следующий маршрут и упаковывает пакет в новый кадр.</text>
+  <text class="note" x="30" y="540">Важно: современные устройства многофункциональны. Домашний роутер обычно совмещает маршрутизатор, коммутатор, точку доступа Wi-Fi</text>
+  <text class="note" x="30" y="560">и межсетевой экран, поэтому его нельзя строго отнести только к одному уровню. L3-коммутатор обрабатывает и L2, и L3.</text>
+  <text class="note" x="30" y="596">L2/L3/L4/L7 — сокращённые обозначения уровней (Layer 2, Layer 3, Layer 4, Layer 7). MAC — Media Access Control.</text>
+</svg>

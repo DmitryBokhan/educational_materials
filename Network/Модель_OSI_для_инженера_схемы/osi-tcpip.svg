@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-label="Соответствие уровней модели OSI и модели TCP/IP">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .col { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .lbl { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .small { font: 13px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .note { font: 12px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+      .osi { stroke: #cbd5e1; stroke-width: 1; rx: 9; }
+      .tcp { stroke: #94a3b8; stroke-width: 1.2; rx: 10; }
+      .arr { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="620" rx="16"/>
+  <text class="title" x="30" y="38">OSI и TCP/IP: как соотносятся уровни</text>
+  <text class="subtitle" x="30" y="62">Соответствие приблизительное: OSI — эталонная семиуровневая модель, TCP/IP — практическая модель, используемая в интернете</text>
+
+  <text class="col" x="40" y="94">OSI (7 уровней)</text>
+  <text class="col" x="600" y="94">TCP/IP (4 уровня)</text>
+
+  <!-- OSI: уровни -->
+  <g>
+    <rect class="osi" x="40" y="106" width="280" height="46" fill="#dbeafe"/>
+    <text class="lbl" x="58" y="134">7. Прикладной</text>
+
+    <rect class="osi" x="40" y="162" width="280" height="46" fill="#e0e7ff"/>
+    <text class="lbl" x="58" y="190">6. Представления</text>
+
+    <rect class="osi" x="40" y="218" width="280" height="46" fill="#ede9fe"/>
+    <text class="lbl" x="58" y="246">5. Сеансовый</text>
+
+    <rect class="osi" x="40" y="274" width="280" height="46" fill="#f3e8ff"/>
+    <text class="lbl" x="58" y="302">4. Транспортный</text>
+
+    <rect class="osi" x="40" y="330" width="280" height="46" fill="#fae8ff"/>
+    <text class="lbl" x="58" y="358">3. Сетевой</text>
+
+    <rect class="osi" x="40" y="386" width="280" height="46" fill="#ffe4e6"/>
+    <text class="lbl" x="58" y="414">2. Канальный</text>
+
+    <rect class="osi" x="40" y="442" width="280" height="46" fill="#ffedd5"/>
+    <text class="lbl" x="58" y="470">1. Физический</text>
+  </g>
+
+  <!-- TCP/IP: уровни -->
+  <g>
+    <rect class="tcp" x="600" y="106" width="350" height="166" fill="#dbeafe"/>
+    <text class="lbl" x="620" y="136">Прикладной</text>
+    <text class="small" x="620" y="160">HTTP, HTTPS, DNS, SMTP, FTP,</text>
+    <text class="small" x="620" y="179">TLS, JSON, gRPC</text>
+    <text class="note" x="620" y="204">объединяет OSI 7, 6 и 5</text>
+    <text class="note" x="620" y="224">иногда TLS выделяют отдельно</text>
+
+    <rect class="tcp" x="600" y="280" width="350" height="48" fill="#f3e8ff"/>
+    <text class="lbl" x="620" y="300">Транспортный</text>
+    <text class="small" x="620" y="319">TCP, UDP, порты</text>
+
+    <rect class="tcp" x="600" y="336" width="350" height="48" fill="#fae8ff"/>
+    <text class="lbl" x="620" y="356">Межсетевой (Internet)</text>
+    <text class="small" x="620" y="375">IP, ICMP, маршрутизация</text>
+
+    <rect class="tcp" x="600" y="392" width="350" height="106" fill="#ffedd5"/>
+    <text class="lbl" x="620" y="422">Доступ к сети (Network Access)</text>
+    <text class="small" x="620" y="446">Ethernet, Wi-Fi, ARP, MAC</text>
+    <text class="small" x="620" y="465">кабели, радиоканалы, NIC</text>
+    <text class="note" x="620" y="486">объединяет OSI 2 и 1</text>
+  </g>
+
+  <!-- Стрелки соответствия -->
+  <path class="arr" d="M 320 129 C 450 129, 470 155, 588 169"/>
+  <path class="arr" d="M 320 185 C 450 185, 470 185, 588 185"/>
+  <path class="arr" d="M 320 241 C 450 241, 470 215, 588 203"/>
+  <path class="arr" d="M 320 297 L 588 304"/>
+  <path class="arr" d="M 320 353 L 588 360"/>
+  <path class="arr" d="M 320 409 C 450 409, 470 430, 588 438"/>
+  <path class="arr" d="M 320 465 C 450 465, 470 470, 588 470"/>
+
+  <text class="note" x="30" y="540">Практическое правило: если протокол работает с именами, URL, почтой или страницами — это прикладной уровень;</text>
+  <text class="note" x="30" y="560">если с портами и надёжностью — транспортный; если с IP-адресами и маршрутами — сетевой; если с MAC-адресами и кадрами — канальный;</text>
+  <text class="note" x="30" y="580">если с напряжением, светом и радиосигналами — физический.</text>
+  <text class="note" x="30" y="604">Аббревиатуры: OSI — Open Systems Interconnection; TCP/IP — Transmission Control Protocol / Internet Protocol; TLS — Transport Layer Security; JSON — JavaScript Object Notation; gRPC — Google Remote Procedure Call; NIC — Network Interface Card.</text>
+</svg>

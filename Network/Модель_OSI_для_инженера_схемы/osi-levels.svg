@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="Модель OSI: семь уровней, PDU, протоколы и устройства">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .hdr { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .num { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
+      .layer { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .pdu { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 13px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .note { font: 12px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+      .box { stroke: #cbd5e1; stroke-width: 1; rx: 10; }
+      .pill { fill: #e2e8f0; rx: 12; }
+      .v7 { fill: #dbeafe; } .n7 { fill: #2563eb; }
+      .v6 { fill: #e0e7ff; } .n6 { fill: #4f46e5; }
+      .v5 { fill: #ede9fe; } .n5 { fill: #7c3aed; }
+      .v4 { fill: #f3e8ff; } .n4 { fill: #9333ea; }
+      .v3 { fill: #fae8ff; } .n3 { fill: #a21caf; }
+      .v2 { fill: #ffe4e6; } .n2 { fill: #e11d48; }
+      .v1 { fill: #ffedd5; } .n1 { fill: #ea580c; }
+      .arr { stroke: #94a3b8; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="640" rx="16"/>
+  <text class="title" x="30" y="40">Модель OSI: уровни, блоки данных, протоколы и устройства</text>
+  <text class="subtitle" x="30" y="64">Уровни нумеруются снизу вверх: от физического (1) к прикладному (7)</text>
+
+  <rect x="30" y="84" width="940" height="32" rx="8" fill="#e2e8f0"/>
+  <text class="hdr" x="52" y="105">№</text>
+  <text class="hdr" x="105" y="105">Уровень</text>
+  <text class="hdr" x="300" y="105">PDU (блок данных)</text>
+  <text class="hdr" x="455" y="105">Примеры протоколов и технологий</text>
+  <text class="hdr" x="750" y="105">Типичные устройства / программы</text>
+
+  <g transform="translate(0,126)">
+    <rect class="box v7" x="30" y="0" width="940" height="60"/>
+    <rect class="n7" x="30" y="0" width="52" height="60" rx="10"/>
+    <text class="num" x="56" y="31">7</text>
+    <text class="layer" x="100" y="27">Прикладной</text>
+    <text class="note" x="100" y="45">Application</text>
+    <rect class="pill" x="286" y="14" width="150" height="32"/>
+    <text class="pdu" x="361" y="35" text-anchor="middle">Данные</text>
+    <text class="txt" x="455" y="27">HTTP, HTTPS, DNS, SMTP, FTP</text>
+    <text class="note" x="455" y="45">сетевые сервисы для программ</text>
+    <text class="txt" x="750" y="27">Браузер, почтовый клиент,</text>
+    <text class="txt" x="750" y="45">веб-сервер</text>
+  </g>
+
+  <g transform="translate(0,192)">
+    <rect class="box v6" x="30" y="0" width="940" height="60"/>
+    <rect class="n6" x="30" y="0" width="52" height="60" rx="10"/>
+    <text class="num" x="56" y="31">6</text>
+    <text class="layer" x="100" y="27">Представления</text>
+    <text class="note" x="100" y="45">Presentation</text>
+    <rect class="pill" x="286" y="14" width="150" height="32"/>
+    <text class="pdu" x="361" y="35" text-anchor="middle">Данные</text>
+    <text class="txt" x="455" y="27">JPEG, PNG, UTF-8, TLS (условно)</text>
+    <text class="note" x="455" y="45">формат, сжатие, шифрование</text>
+    <text class="txt" x="750" y="27">Кодеки, библиотеки</text>
+    <text class="txt" x="750" y="45">шифрования и сериализации</text>
+  </g>
+
+  <g transform="translate(0,258)">
+    <rect class="box v5" x="30" y="0" width="940" height="60"/>
+    <rect class="n5" x="30" y="0" width="52" height="60" rx="10"/>
+    <text class="num" x="56" y="31">5</text>
+    <text class="layer" x="100" y="27">Сеансовый</text>
+    <text class="note" x="100" y="45">Session</text>
+    <rect class="pill" x="286" y="14" width="150" height="32"/>
+    <text class="pdu" x="361" y="35" text-anchor="middle">Данные</text>
+    <text class="txt" x="455" y="27">RPC, NetBIOS, TLS-сессия</text>
+    <text class="note" x="455" y="45">диалог, контрольные точки</text>
+    <text class="txt" x="750" y="27">Сессии приложений,</text>
+    <text class="txt" x="750" y="45">менеджеры соединений</text>
+  </g>
+
+  <g transform="translate(0,324)">
+    <rect class="box v4" x="30" y="0" width="940" height="60"/>
+    <rect class="n4" x="30" y="0" width="52" height="60" rx="10"/>
+    <text class="num" x="56" y="31">4</text>
+    <text class="layer" x="100" y="27">Транспортный</text>
+    <text class="note" x="100" y="45">Transport</text>
+    <rect class="pill" x="286" y="8" width="150" height="44"/>
+    <text class="pdu" x="361" y="27" text-anchor="middle">Сегмент /</text>
+    <text class="pdu" x="361" y="43" text-anchor="middle">датаграмма</text>
+    <text class="txt" x="455" y="27">TCP, UDP, порты</text>
+    <text class="note" x="455" y="45">доставка «от программы до программы»</text>
+    <text class="txt" x="750" y="27">Сокеты, ядро ОС,</text>
+    <text class="txt" x="750" y="45">межсетевой экран L4</text>
+  </g>
+
+  <g transform="translate(0,390)">
+    <rect class="box v3" x="30" y="0" width="940" height="60"/>
+    <rect class="n3" x="30" y="0" width="52" height="60" rx="10"/>
+    <text class="num" x="56" y="31">3</text>
+    <text class="layer" x="100" y="27">Сетевой</text>
+    <text class="note" x="100" y="45">Network</text>
+    <rect class="pill" x="286" y="14" width="150" height="32"/>
+    <text class="pdu" x="361" y="35" text-anchor="middle">Пакет</text>
+    <text class="txt" x="455" y="27">IP, ICMP, IPv4, IPv6</text>
+    <text class="note" x="455" y="45">адресация и маршрутизация</text>
+    <text class="txt" x="750" y="27">Маршрутизатор,</text>
+    <text class="txt" x="750" y="45">ядро ОС (стек IP)</text>
+  </g>
+
+  <g transform="translate(0,456)">
+    <rect class="box v2" x="30" y="0" width="940" height="60"/>
+    <rect class="n2" x="30" y="0" width="52" height="60" rx="10"/>
+    <text class="num" x="56" y="31">2</text>
+    <text class="layer" x="100" y="27">Канальный</text>
+    <text class="note" x="100" y="45">Data Link</text>
+    <rect class="pill" x="286" y="14" width="150" height="32"/>
+    <text class="pdu" x="361" y="35" text-anchor="middle">Кадр</text>
+    <text class="txt" x="455" y="27">Ethernet, Wi-Fi, ARP, MAC</text>
+    <text class="note" x="455" y="45">передача между соседними узлами</text>
+    <text class="txt" x="750" y="27">Коммутатор, NIC,</text>
+    <text class="txt" x="750" y="45"> драйвер сетевой платы</text>
+  </g>
+
+  <g transform="translate(0,522)">
+    <rect class="box v1" x="30" y="0" width="940" height="60"/>
+    <rect class="n1" x="30" y="0" width="52" height="60" rx="10"/>
+    <text class="num" x="56" y="31">1</text>
+    <text class="layer" x="100" y="27">Физический</text>
+    <text class="note" x="100" y="45">Physical</text>
+    <rect class="pill" x="286" y="14" width="150" height="32"/>
+    <text class="pdu" x="361" y="35" text-anchor="middle">Бит</text>
+    <text class="txt" x="455" y="27">Кабель, оптоволокно, радиоканал</text>
+    <text class="note" x="455" y="45">сигналы, разъёмы, скорость передачи</text>
+    <text class="txt" x="750" y="27">Повторитель, концентратор,</text>
+    <text class="txt" x="750" y="45">трансивер</text>
+  </g>
+
+  <text class="note" x="30" y="606">Примечание: ARP (Address Resolution Protocol — протокол определения адреса) часто относят к границе канального и сетевого уровней.</text>
+  <text class="note" x="30" y="626">TLS — Transport Layer Security (в OSI условно L6/L5); NIC — Network Interface Card (сетевая плата).</text>
+</svg>
